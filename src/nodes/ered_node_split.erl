@@ -75,17 +75,21 @@ route_and_handle_val(Val, NodeDef, Msg) when is_list(Val) ->
     %% any list is an array.
     %% TODO: distinguish between string (which is a list) and an array
     %% TODO: which is also a list in Erlang.
-    split_array(Val, 0, erlang:length(Val), NodeDef, Msg);
+    %%
+    %% Generate one parts id for the entire split so that the join node can
+    %% group the resulting messages back together again (it groups by
+    %% msg.parts.id).
+    split_array(Val, 0, erlang:length(Val), generate_id(), NodeDef, Msg);
 route_and_handle_val(Val, NodeDef, Msg) ->
     unsupported(NodeDef, Msg, jstr("value type ~p", [Val])).
 
 %%
 %%
 %% erlfmt:ignore because of alignment
-generate_array_part(Cnt,TotalCnt) ->
+generate_array_part(Cnt,TotalCnt,PartId) ->
     %% index starts from zero so the last element will have Cnt == TotalCnt-1
     #{
-      <<"id">>    => generate_id(),
+      <<"id">>    => PartId,
       <<"type">>  => <<"array">>, %% TODO figure out what this means
       <<"len">>   => 1,           %% TODO figure out what this means
       <<"count">> => TotalCnt,
@@ -94,7 +98,7 @@ generate_array_part(Cnt,TotalCnt) ->
 
 %%
 %%
-split_array([], _Cnt, _TotalLength, NodeDef, Msg) ->
+split_array([], _Cnt, _TotalLength, _PartId, NodeDef, Msg) ->
     %% last value was already sent - could send an extra "complete msg"
     %% here but I don't think the split node does that.
     %%
@@ -106,14 +110,16 @@ split_array([], _Cnt, _TotalLength, NodeDef, Msg) ->
     %% logically speaking, the split node *completed* with the original
     %% message and has *initiated* the last message.
     post_completed(NodeDef, Msg);
-split_array([Val | MoreVals], Cnt, TotalCnt, NodeDef, Msg) ->
+split_array([Val | MoreVals], Cnt, TotalCnt, PartId, NodeDef, Msg) ->
     Msg2 = maps:put('_msgid', generate_id(), Msg),
     Msg3 = maps:put(<<"payload">>, Val, Msg2),
-    Msg4 = maps:put(<<"parts">>, generate_array_part(Cnt, TotalCnt), Msg3),
+    Msg4 = maps:put(
+        <<"parts">>, generate_array_part(Cnt, TotalCnt, PartId), Msg3
+    ),
 
     send_msg_to_connected_nodes(NodeDef, Msg4),
 
-    split_array(MoreVals, Cnt + 1, TotalCnt, NodeDef, Msg).
+    split_array(MoreVals, Cnt + 1, TotalCnt, PartId, NodeDef, Msg).
 
 split_buffer(_Val, NodeDef, Msg) ->
     unsupported(NodeDef, Msg, "split buffer").

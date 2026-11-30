@@ -31,7 +31,7 @@ This is a non-complete list of [nodes](src/nodes/) that partially or completely 
 | [http request](src/nodes/ered_node_http_request.erl) | basic support for doing rrequests, anything complex probably won't work |
 | [http response](src/nodes/ered_node_http_response.erl) | working |
 | [inject](src/nodes/ered_node_inject.erl) | working for most types except for flow, global ... |
-| [join](src/nodes/ered_node_join.erl) | *manual arrays of count X* is working, `parts` isn't supported  |
+| [join](src/nodes/ered_node_join.erl) | joined messages are sent out as arrays. Supports parts based joining (mode `auto`, or `custom` with `useparts` and no `count`), which collects the messages produced by a split node using the `msg.parts` attribute (grouped by `parts.id`, completed at `parts.count`). Manual joining of a fixed `count` is also supported. String, object, merged and buffer builds, timeouts, `accumulate` and reduce mode are not supported. |
 | [json](src/nodes/ered_node_json.erl) | working |
 | [junction](src/nodes/ered_node_junction.erl) | working |
 | [link call](src/nodes/ered_node_link_call.erl) | working - dynamic calls also |
