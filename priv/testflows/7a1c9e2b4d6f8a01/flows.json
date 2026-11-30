@@ -1,0 +1,139 @@
+[
+    {
+        "id": "7a1c9e2b4d6f8a01",
+        "type": "tab",
+        "label": "[join] auto parts based joining",
+        "disabled": false,
+        "info": "Split an array into messages, set an email on each message, then join automatically using msg.parts (no count configured).",
+        "env": []
+    },
+    {
+        "id": "e000000000000001",
+        "type": "inject",
+        "z": "7a1c9e2b4d6f8a01",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[{\"to\":\"a@example.com\"},{\"to\":\"b@example.com\"},{\"to\":\"c@example.com\"}]",
+        "payloadType": "json",
+        "x": 130,
+        "y": 100,
+        "wires": [
+            [
+                "e000000000000002"
+            ]
+        ]
+    },
+    {
+        "id": "e000000000000002",
+        "type": "split",
+        "z": "7a1c9e2b4d6f8a01",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": 1,
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "property": "payload",
+        "x": 330,
+        "y": 100,
+        "wires": [
+            [
+                "e000000000000003"
+            ]
+        ]
+    },
+    {
+        "id": "e000000000000003",
+        "type": "change",
+        "z": "7a1c9e2b4d6f8a01",
+        "name": "set email",
+        "rules": [
+            {
+                "p": "email",
+                "pt": "msg",
+                "t": "set",
+                "to": "payload.to",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 530,
+        "y": 100,
+        "wires": [
+            [
+                "e000000000000004"
+            ]
+        ]
+    },
+    {
+        "id": "e000000000000004",
+        "type": "join",
+        "z": "7a1c9e2b4d6f8a01",
+        "name": "",
+        "mode": "auto",
+        "build": "array",
+        "property": "payload",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": true,
+        "accumulate": false,
+        "timeout": "",
+        "count": "",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 730,
+        "y": 100,
+        "wires": [
+            [
+                "e000000000000005",
+                "e000000000000006"
+            ]
+        ]
+    },
+    {
+        "id": "e000000000000005",
+        "type": "ut-assert-values",
+        "z": "7a1c9e2b4d6f8a01",
+        "name": "",
+        "rules": [
+            {
+                "p": "email",
+                "pt": "msg",
+                "t": "eql",
+                "to": "[\"a@example.com\",\"b@example.com\",\"c@example.com\"]",
+                "tot": "json"
+            }
+        ],
+        "x": 930,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "e000000000000006",
+        "type": "ut-assert-success",
+        "z": "7a1c9e2b4d6f8a01",
+        "name": "",
+        "x": 940,
+        "y": 140,
+        "wires": []
+    }
+]
