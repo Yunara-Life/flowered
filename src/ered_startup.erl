@@ -8,7 +8,8 @@
     spin_up_and_link_node/2,
     is_supervisor/1,
     add_counters/2,
-    bump_counter/2
+    bump_counter/2,
+    node_type_to_module/1
 ]).
 
 %%
@@ -309,6 +310,7 @@ node_type_to_module(<<"split">>)             -> ered_node_split;
 node_type_to_module(<<"catch">>)             -> ered_node_catch;
 node_type_to_module(<<"comment">>)           -> ered_node_ignore;
 node_type_to_module(<<"tab">>)               -> ered_node_ignore;
+node_type_to_module(<<"global-config">>)     -> ered_node_ignore;
 node_type_to_module(<<"complete">>)          -> ered_node_complete;
 node_type_to_module(<<"group">>)             -> ered_node_ignore;
 node_type_to_module(<<"status">>)            -> ered_node_status;

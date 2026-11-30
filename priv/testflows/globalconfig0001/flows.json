@@ -1,0 +1,63 @@
+[
+    {
+        "id": "globalconfig0001",
+        "type": "tab",
+        "label": "[global-config] editor palette metadata should be ignored",
+        "disabled": false,
+        "info": "When a palette is used, Node-RED adds a global-config node on export. This node has no runtime behaviour and must be ignored during deployment instead of crashing the automation.",
+        "env": []
+    },
+    {
+        "id": "a1b2c3d4e5f60001",
+        "type": "inject",
+        "z": "globalconfig0001",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "ok",
+        "payloadType": "str",
+        "x": 200,
+        "y": 200,
+        "wires": [
+            [
+                "a1b2c3d4e5f60002"
+            ]
+        ]
+    },
+    {
+        "id": "a1b2c3d4e5f60002",
+        "type": "ut-assert-values",
+        "z": "globalconfig0001",
+        "name": "",
+        "rules": [
+            {
+                "p": "payload",
+                "pt": "msg",
+                "t": "eql",
+                "to": "ok",
+                "tot": "str"
+            }
+        ],
+        "x": 500,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "04a4ebde2503b809",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@yunara/node-red-yunara": "0.1.0"
+        }
+    }
+]
