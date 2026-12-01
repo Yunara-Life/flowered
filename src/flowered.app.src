@@ -1,6 +1,6 @@
 {application, flowered, [
     {description, "A library that can run Node-RED flows"},
-    {vsn, "0.99.4"},
+    {vsn, "1.0.0"},
     {registered, [erlang_red_sup]},
     {applications, [
         kernel,
