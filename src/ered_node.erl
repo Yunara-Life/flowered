@@ -219,7 +219,7 @@ terminate(fake_crash, _State) ->
     % used by the supervisor test to demonstrate a non-normal exit.
     ok;
 terminate(Event, State) ->
-    io:format(
+    ered_log:safe_format(
         "Node ~p: Non-normal Termination: '~p' State: {{{ ~p }}}~n",
         [self(), Event, State]
     ),

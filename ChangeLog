@@ -1,4 +1,5 @@
 2026-11-30  Marcus Dillavou <marcus.dillavou@yunara.life> - Merged by Marcus Dillavou  <marcus.dillavou@yunara.life>
+        * FL-13 - Fix broken unit tests
         * FL-12 - Support parts in the join node
         * FL-10 - Ignore global-config node
 

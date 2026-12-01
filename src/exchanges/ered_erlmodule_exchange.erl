@@ -67,7 +67,9 @@ handle_call(_Msg, _From, Store) ->
 terminate(normal, _State) ->
     ok;
 terminate(Event, _State) ->
-    io:format("Erlmodule Exchange Terminated with {{{ ~p }}}~n", [Event]),
+    ered_log:safe_format(
+        "Erlmodule Exchange Terminated with {{{ ~p }}}~n", [Event]
+    ),
     ok.
 
 %%

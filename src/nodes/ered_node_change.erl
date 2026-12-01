@@ -131,6 +131,12 @@ do_set_value(Prop, Value, <<"jsonata">>, Msg, NodeDef) ->
                 jstr("jsonata term: ~p", [Error])
             ),
             Msg;
+        {unsupported, ErrMsg} ->
+            %% jsonata could not evaluate the expression (e.g. an unsupported
+            %% function). Treat this like a JSONata exception so catch nodes
+            %% can handle it.
+            post_exception_or_debug(NodeDef, Msg, ErrMsg),
+            throw(dont_send_message);
         {exception, ErrMsg} ->
             post_exception_or_debug(NodeDef, Msg, ErrMsg),
             throw(dont_send_message)

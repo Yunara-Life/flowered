@@ -169,5 +169,7 @@ stop() ->
 terminate(normal, _State) ->
     ok;
 terminate(Event, _State) ->
-    io:format("Compute Engine Terminated with {{{ ~p }}}~n", [Event]),
+    ered_log:safe_format(
+        "Compute Engine Terminated with {{{ ~p }}}~n", [Event]
+    ),
     ok.

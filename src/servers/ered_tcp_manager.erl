@@ -157,7 +157,7 @@ stop() ->
 terminate(normal, _State) ->
     ok;
 terminate(Event, _State) ->
-    io:format("Tcp Manager Terminated with {{{ ~p }}}~n", [Event]),
+    ered_log:safe_format("Tcp Manager Terminated with {{{ ~p }}}~n", [Event]),
     ok.
 
 code_change(_OldVersion, State, _Extra) ->

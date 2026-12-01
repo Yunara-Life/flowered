@@ -149,7 +149,9 @@ stop() ->
 terminate(normal, _State) ->
     ok;
 terminate(Event, _State) ->
-    io:format("Unittest engine terminated with {{{ ~p }}}~n", [Event]),
+    ered_log:safe_format(
+        "Unittest engine terminated with {{{ ~p }}}~n", [Event]
+    ),
     ok.
 
 %%

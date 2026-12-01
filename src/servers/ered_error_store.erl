@@ -59,7 +59,7 @@ stop() ->
 terminate(normal, _State) ->
     ok;
 terminate(Event, _State) ->
-    io:format("Error Store Terminated with {{{ ~p }}}~n", [Event]),
+    ered_log:safe_format("Error Store Terminated with {{{ ~p }}}~n", [Event]),
     ok.
 
 handle_cast(stop, State) ->

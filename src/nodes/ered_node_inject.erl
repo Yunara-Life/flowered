@@ -147,6 +147,11 @@ value_for_proptype(<<"jsonata">>, Val, Prop, NodeDef, Msg) ->
                 jstr("jsonata term: ~p", [Error])
             ),
             Msg;
+        {unsupported, ErrMsg} ->
+            %% jsonata could not evaluate the expression; treat as exception
+            %% so catch nodes can handle it.
+            post_exception_or_debug(NodeDef, Msg, ErrMsg),
+            throw(dont_send_message);
         {exception, ErrMsg} ->
             post_exception_or_debug(NodeDef, Msg, ErrMsg),
             throw(dont_send_message)
