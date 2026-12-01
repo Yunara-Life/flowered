@@ -1,0 +1,55 @@
+name: Build and Run Tests
+
+on:
+  push:
+    branches: [ '**' ]
+    # Exclude tags to prevent workflow from running on tag pushes
+    tags-ignore: [ '*' ]
+  pull_request:
+    branches: [ '**' ]
+
+jobs:
+  test:
+    name: Build and Test
+    runs-on: ubuntu-latest
+
+    # Elixir base image, which (like hexpm/erlang) ships with a matching
+    # Erlang/OTP and rebar3.
+    container:
+      image: hexpm/elixir:1.20.5-erlang-29.1.2-alpine-3.24.4
+
+    steps:
+      - name: Install system dependencies
+        run: |
+          # git            - erlang_red_jsonata is a git dependency
+          # build-base/make - erlexec builds a C++ port program in c_src
+          # libcap-dev      - erlexec includes <sys/capability.h>
+          # bash            - a usable $SHELL for the exec node tests
+          apk add --no-cache git build-base make libcap-dev bash tar curl
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # erlang_red_jsonata is a git dependency and erlexec compiles a C++
+      # port program (see its rebar.config); both need the tools installed
+      # above. Cache the build output and rebar3's global cache to speed up
+      # subsequent runs.
+      - name: Cache dependencies and build
+        uses: actions/cache@v4
+        with:
+          path: |
+            _build
+            ~/.cache/rebar3
+          key: ${{ runner.os }}-rebar3-${{ hashFiles('rebar.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-rebar3-
+
+      - name: Compile
+        run: rebar3 compile
+
+      - name: Run unit tests
+        run: rebar3 eunit
+        env:
+          # The exec node tests invoke shell commands; make sure erlexec has a
+          # shell to use (the runner image does not always set SHELL).
+          SHELL: /bin/bash
