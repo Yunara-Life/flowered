@@ -186,7 +186,9 @@ stop() ->
 terminate(normal, _State) ->
     ok;
 terminate(Event, _State) ->
-    io:format("CSV Parser Store Terminated with {{{ ~p }}}~n", [Event]),
+    ered_log:safe_format(
+        "CSV Parser Store Terminated with {{{ ~p }}}~n", [Event]
+    ),
     ok.
 
 %%

@@ -29,7 +29,7 @@ handle_call({node_type_to_module, Name}, _From, State) ->
         {ok, Mod} ->
             {reply, {ok, Mod}, State};
         error ->
-            {reply, reply, State}
+            {reply, error, State}
     end.
 
 %%

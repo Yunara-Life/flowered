@@ -62,14 +62,35 @@ missing_signature_setting_test() ->
 
 setup() ->
     config_utils:load_config(),
-    pg:start_link(),
-    ered_config_store:start(),
-    ered_msgtracer_manager:start_link(),
-    ered_erlmodule_exchange:start_link(),
-    Code = <<"ok">>,
+    %% Bring up every service the function node relies on (message exchange,
+    %% node registry, ...). Starting only a hand-picked subset meant completed
+    %% messages were never routed back and the test timed out.
+    ensure_services_started(),
+    %% The function body must return a message (or undefined/a list of
+    %% messages). "<<\"ok\">>" was rejected as an "unacceptable response",
+    %% so the node never reported success and the test timed out.
+    Code = <<"Msg">>,
     Secret = config_utils:get_config(function_node_secret),
-    Signature = crypto:mac(hmac, sha256, Secret, Code),
+    %% verify_signature/2 compares the stored value against
+    %% base64:encode(crypto:mac(...)), so the signature must be base64 encoded.
+    Signature = base64:encode(crypto:mac(hmac, sha256, Secret, Code)),
     prepare(Code, Signature).
+
+ensure_services_started() ->
+    case whereis(erlang_red_sup) of
+        undefined ->
+            case erlang_red_sup:start_link() of
+                {ok, SupPid} ->
+                    unlink(SupPid),
+                    ok;
+                {error, {already_started, _}} ->
+                    ok;
+                _ ->
+                    ok
+            end;
+        _ ->
+            ok
+    end.
 
 prepare(Code, Signature) ->
     FlowId = "flowId",

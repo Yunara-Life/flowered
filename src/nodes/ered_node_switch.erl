@@ -50,6 +50,8 @@ obtain_operator_value(<<"jsonata">>, OpVal, Msg) ->
             {ok, Result};
         {error, Error} ->
             {error, jstr("jsonata term: ~p", [Error])};
+        {unsupported, ErrMsg} ->
+            {exception, ErrMsg};
         {exception, ErrMsg} ->
             {exception, ErrMsg}
     end;
@@ -376,6 +378,8 @@ obtain_compare_to_value({ok, <<"jsonata">>}, {ok, PropName}, Msg) ->
             {ok, Result};
         {error, Error} ->
             {error, jstr("jsonata term: ~p", [Error])};
+        {unsupported, ErrMsg} ->
+            {exception, ErrMsg};
         {exception, ErrMsg} ->
             {exception, ErrMsg}
     end;

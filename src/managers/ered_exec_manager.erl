@@ -132,7 +132,7 @@ stop() ->
 terminate(normal, _State) ->
     ok;
 terminate(Event, _State) ->
-    io:format("Exec manager terminated with {{{ ~p }}}~n", [Event]),
+    ered_log:safe_format("Exec manager terminated with {{{ ~p }}}~n", [Event]),
     ok.
 
 %%

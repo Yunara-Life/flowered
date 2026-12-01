@@ -116,10 +116,10 @@
         "name": "",
         "rules": [
             {
-                "p": "email",
+                "p": "payload",
                 "pt": "msg",
                 "t": "eql",
-                "to": "[\"a@example.com\",\"b@example.com\",\"c@example.com\"]",
+                "to": "[{\"to\":\"a@example.com\"},{\"to\":\"b@example.com\"},{\"to\":\"c@example.com\"}]",
                 "tot": "json"
             }
         ],

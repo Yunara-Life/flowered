@@ -302,7 +302,9 @@ stop() ->
 terminate(normal, _State) ->
     ok;
 terminate(Event, _State) ->
-    io:format("WS event exchange terminated with {{{ ~p }}}~n", [Event]),
+    ered_log:safe_format(
+        "WS event exchange terminated with {{{ ~p }}}~n", [Event]
+    ),
     ok.
 
 %%

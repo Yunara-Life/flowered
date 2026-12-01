@@ -79,7 +79,7 @@ stop() ->
 terminate(normal, _State) ->
     ok;
 terminate(Event, _State) ->
-    io:format("Config Store Terminated with {{{ ~p }}}~n", [Event]),
+    ered_log:safe_format("Config Store Terminated with {{{ ~p }}}~n", [Event]),
     ok.
 
 handle_cast(stop, State) ->

@@ -146,7 +146,7 @@ stop() ->
 terminate(normal, _State) ->
     ok;
 terminate(Event, _State) ->
-    io:format("Flow Store Terminated with {{{ ~p }}}~n", [Event]),
+    ered_log:safe_format("Flow Store Terminated with {{{ ~p }}}~n", [Event]),
     ok.
 
 %%
