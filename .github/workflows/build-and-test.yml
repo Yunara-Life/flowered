@@ -13,8 +13,8 @@ jobs:
     name: Build and Test
     runs-on: ubuntu-latest
 
-    # Elixir base image, which (like hexpm/erlang) ships with a matching
-    # Erlang/OTP and rebar3.
+    # Hexpm image providing the matching Erlang/OTP toolchain. It ships mix but
+    # not rebar3, which is installed in the "Setup rebar3" step below.
     container:
       image: hexpm/elixir:1.20.5-erlang-29.1.2-alpine-3.24.4
 
@@ -25,7 +25,18 @@ jobs:
           # build-base/make - erlexec builds a C++ port program in c_src
           # libcap-dev      - erlexec includes <sys/capability.h>
           # bash            - a usable $SHELL for the exec node tests
-          apk add --no-cache git build-base make libcap-dev bash tar curl
+          # curl/ca-certificates - to download the rebar3 release below
+          apk add --no-cache git build-base make libcap-dev bash tar curl ca-certificates
+
+      # The hexpm/elixir image ships mix but not rebar3, so install the
+      # official rebar3 escript ourselves (pinned to the version this project
+      # is developed/tested against).
+      - name: Setup rebar3
+        run: |
+          curl -fsSL -o /usr/local/bin/rebar3 \
+            https://github.com/erlang/rebar3/releases/download/3.28.0/rebar3
+          chmod +x /usr/local/bin/rebar3
+          rebar3 --version
 
       - name: Checkout code
         uses: actions/checkout@v4
